@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>- Smart Temperature Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- top nav -->
+  <header class="topbar">
+    <a href="#top" class="brand">Temperature</a>
+    <nav class="topnav">
+      <a href="#converter-card" class="active">Home</a>
+      <a href="#quick-panel">Quick Conversion</a>
+      <a href="#info-panel">Guide</a>
+      <a href="#history-panel">History</a>
+    </nav>
+  </header>
+
+  <main id="top" class="page">
+    <!-- hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Temperature Converter</h1>
+        <p class="subtitle">Smart Temperature Converter</p>
+        <p class="desc">Convert temperatures across Celsius, Fahrenheit, Kelvin, and Rankine with input checks.</p>
+        <div class="pills">
+          <span>Fast</span>
+          <span>Accurate</span>
+          <span>Dark UI</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="thermo-shell">
+          <div class="thermo-bulb"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- main converter -->
+    <section id="converter-card" class="converter-box">
+      <div class="box-head">
+        <h2>Temperature Converter</h2>
+        <div class="mini-actions">
+          <button type="button" id="copy-btn" class="ghost-btn">Copy Result</button>
+          <button type="button" id="clear-btn" class="ghost-btn">Clear</button>
+        </div>
+      </div>
+
+      <form id="temp-form" class="controls" novalidate>
+        <div class="field">
+          <label for="temp-input">Enter Temperature</label>
+          <input type="number" step="any" id="temp-input" placeholder="25">
+        </div>
+
+        <div class="field">
+          <label for="from-unit">From</label>
+          <select id="from-unit">
+            <option value="C" selected>Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+            <option value="R">Rankine (°R)</option>
+          </select>
+        </div>
+
+        <button type="button" id="swap-btn" class="swap-btn" title="Swap units">⇄</button>
+
+        <div class="field">
+          <label for="to-unit">To</label>
+          <select id="to-unit">
+            <option value="F" selected>Fahrenheit (°F)</option>
+            <option value="C">Celsius (°C)</option>
+            <option value="K">Kelvin (K)</option>
+            <option value="R">Rankine (°R)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="convert-btn">Convert</button>
+      </form>
+
+      <div class="primary-result">
+        <span id="primary-out">77.00 °F</span>
+        <small id="primary-label">(Fahrenheit)</small>
+      </div>
+
+      <p id="status-msg" class="status-msg" role="alert" aria-live="polite"></p>
+    </section>
+
+    <!-- 3-card bottom grid -->
+    <section class="grid-3">
+      <div id="quick-panel" class="panel">
+        <h3>Quick Conversion</h3>
+        <ul class="unit-list">
+          <li><span>Celsius (°C)</span><strong id="q-c">25.00 °C</strong></li>
+          <li><span>Fahrenheit (°F)</span><strong id="q-f">77.00 °F</strong></li>
+          <li><span>Kelvin (K)</span><strong id="q-k">298.15 K</strong></li>
+          <li><span>Rankine (°R)</span><strong id="q-r">536.67 °R</strong></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Temperature Scale</h3>
+        <div class="scale-track">
+          <div id="scale-pin" class="scale-pin"></div>
+        </div>
+        <div class="scale-labels">
+          <span>Cold<br><small>&lt; 0°C</small></span>
+          <span>Cool<br><small>0-15°C</small></span>
+          <span>Normal<br><small>15-30°C</small></span>
+          <span>Warm<br><small>30-45°C</small></span>
+          <span>Hot<br><small>&gt; 45°C</small></span>
+        </div>
+        <div class="scale-note">
+          <strong id="scale-title">Current Temperature: 25.00°C</strong>
+          <p id="scale-desc">Comfortable room temperature.</p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div id="info-panel" class="panel">
+          <h3>Useful Information</h3>
+          <dl class="info-list">
+            <div><dt>Freezing Point (Water)</dt><dd>0°C</dd></div>
+            <div><dt>Boiling Point (Water)</dt><dd>100°C</dd></div>
+            <div><dt>Normal Room Temp</dt><dd>20–25°C</dd></div>
+            <div><dt>Body Temperature</dt><dd>37°C</dd></div>
+          </dl>
+        </div>
+
+        <div id="history-panel" class="panel history-panel">
+          <div class="history-head">
+            <h3>Recent History</h3>
+            <button type="button" id="clear-history" class="link-btn">Clear All</button>
+          </div>
+          <ul id="history-list" class="history-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Smart Temperature Converter</span>
+    <span>Made by Aniket Chopade</span>
+    <span>HTML · CSS · JS</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
